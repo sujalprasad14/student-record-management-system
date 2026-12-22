@@ -1,12 +1,3 @@
-"""
-Student Record Management System
---------------------------------
-A menu-driven Python program to manage student academic records
-during a single program session (data is stored in memory only).
-
-Python concepts used: dictionaries, lists, functions, loops,
-conditionals, input validation, exception handling, string formatting.
-"""
 students = {}
 
 GRADE_TABLE = [
