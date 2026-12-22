@@ -1,5 +1,3 @@
-
-
 students = {}
 
 GRADE_TABLE = [
