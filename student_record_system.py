@@ -1,17 +1,7 @@
-"""
-Student Record Management System
---------------------------------
-A menu-driven Python program to manage student academic records
-during a single program session (data is stored in memory only).
 
-Python concepts used: dictionaries, lists, functions, loops,
-conditionals, input validation, exception handling, string formatting.
-"""
 
-# All student records live here: {roll_no: {record dictionary}}
 students = {}
 
-# Grade table: (minimum percentage, grade, remark)
 GRADE_TABLE = [
     (90, "O", "Outstanding"),
     (80, "E", "Excellent"),
@@ -23,9 +13,6 @@ GRADE_TABLE = [
 ]
 
 
-# ----------------------------------------------------------------------
-# Input helpers
-# ----------------------------------------------------------------------
 def read_text(prompt):
     """Keep asking until the user enters a non-empty string."""
     while True:
@@ -67,9 +54,6 @@ def read_float(prompt, minimum=None, maximum=None):
             return value
 
 
-# ----------------------------------------------------------------------
-# Calculation functions
-# ----------------------------------------------------------------------
 def assign_grade(percentage):
     """Return (grade, remark) for a given percentage."""
     for minimum, grade, remark in GRADE_TABLE:
@@ -109,9 +93,6 @@ def enter_marks():
     return marks
 
 
-# ----------------------------------------------------------------------
-# Display helpers
-# ----------------------------------------------------------------------
 def fmt(number):
     """Show whole numbers without a trailing .0"""
     return str(int(number)) if float(number).is_integer() else f"{number:.2f}"
@@ -152,9 +133,6 @@ def print_table(student_list):
         )
 
 
-# ----------------------------------------------------------------------
-# Menu operations
-# ----------------------------------------------------------------------
 def add_student():
     print("\n--- Add New Student ---")
     roll = read_text("  Roll number: ").upper()
@@ -297,10 +275,6 @@ def show_grade_table():
     for minimum, grade, remark in GRADE_TABLE:
         print(f"  {minimum:>3}% and above : {grade} ({remark})")
 
-
-# ----------------------------------------------------------------------
-# Main menu
-# ----------------------------------------------------------------------
 MENU = """
 ==============================================
       STUDENT RECORD MANAGEMENT SYSTEM
@@ -341,3 +315,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    
